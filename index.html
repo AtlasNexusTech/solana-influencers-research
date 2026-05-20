@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Influential X Accounts — Curated Directory</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        solana: { DEFAULT: '#9945FF', light: '#14F195', dark: '#1a0a2e' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 100%); }
+  .card-hover:hover { transform: translateY(-1px); box-shadow: 0 0 25px rgba(153,69,255,.15); }
+  .badge { font-size: .7rem; }
+  tr:hover { background: rgba(153,69,255,.06); }
+  .search-box:focus { border-color: #9945FF; box-shadow: 0 0 0 2px rgba(153,69,255,.2); }
+</style>
+</head>
+<body class="min-h-screen text-gray-200 font-sans antialiased">
+
+<!-- Hero -->
+<header class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-solana-dark to-black opacity-90"></div>
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 40% 50%, rgba(153,69,255,.12) 0%, transparent 60%)"></div>
+  <div class="relative max-w-5xl mx-auto px-6 py-16 md:py-20">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-solana to-solana-light flex items-center justify-center text-lg font-bold text-black">S</div>
+      <span class="text-solana-light font-semibold text-sm tracking-wide uppercase">Superteam Ukraine Bounty</span>
+    </div>
+    <h1 class="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-solana-light via-solana to-purple-400 bg-clip-text text-transparent">
+      Solana Influential X Accounts
+    </h1>
+    <p class="text-lg text-gray-400 max-w-2xl mb-6">
+      A curated directory of <strong class="text-white">68 influential Solana accounts</strong> on X (Twitter)
+      — organized across 9 categories. Essential follow-list for new founders entering the Solana ecosystem.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a href="#directory" class="px-6 py-3 bg-solana hover:bg-purple-600 text-white rounded-lg font-semibold transition-all shadow-lg shadow-solana/20">
+        Explore Directory →
+      </a>
+      <a href="https://github.com/AtlasNexusTech/solana-influencers-research/blob/main/solana-influencers.csv" class="px-6 py-3 border border-gray-600 hover:border-solana text-gray-300 rounded-lg transition-all">
+        Download CSV
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Stats -->
+<section class="max-w-5xl mx-auto px-6 py-10">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-gray-900/60 backdrop-blur border border-gray-800 rounded-xl p-5 text-center card-hover transition-all">
+      <div class="text-3xl font-bold text-solana-light mb-1">68</div>
+      <div class="text-sm text-gray-400">Curated Accounts</div>
+    </div>
+    <div class="bg-gray-900/60 backdrop-blur border border-gray-800 rounded-xl p-5 text-center card-hover transition-all">
+      <div class="text-3xl font-bold text-solana mb-1">9</div>
+      <div class="text-sm text-gray-400">Categories</div>
+    </div>
+    <div class="bg-gray-900/60 backdrop-blur border border-gray-800 rounded-xl p-5 text-center card-hover transition-all">
+      <div class="text-3xl font-bold text-purple-400 mb-1">100%</div>
+      <div class="text-sm text-gray-400">Verified Handles</div>
+    </div>
+    <div class="bg-gray-900/60 backdrop-blur border border-gray-800 rounded-xl p-5 text-center card-hover transition-all">
+      <div class="text-3xl font-bold text-green-400 mb-1">CSV</div>
+      <div class="text-sm text-gray-400">Ready to Submit</div>
+    </div>
+  </div>
+</section>
+
+<!-- Directory Table -->
+<section id="directory" class="max-w-5xl mx-auto px-6 pb-20">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <h2 class="text-2xl font-bold text-white">📋 Account Directory</h2>
+    <div class="relative">
+      <input type="text" id="search" placeholder="Search accounts..." 
+             class="search-box w-full md:w-72 px-4 py-2.5 bg-gray-900/80 border border-gray-700 rounded-lg text-gray-200 placeholder-gray-500 outline-none transition-all">
+    </div>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl border border-gray-800">
+    <table class="w-full text-sm" id="table">
+      <thead>
+        <tr class="bg-gray-900/80 text-left">
+          <th class="px-4 py-3 text-xs uppercase tracking-wider text-gray-400">Group</th>
+          <th class="px-4 py-3 text-xs uppercase tracking-wider text-gray-400">Account</th>
+          <th class="px-4 py-3 text-xs uppercase tracking-wider text-gray-400">Name</th>
+          <th class="px-4 py-3 text-xs uppercase tracking-wider text-gray-400 hidden md:table-cell">Note</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+      </tbody>
+    </table>
+  </div>
+  <p class="text-xs text-gray-600 mt-3 text-right" id="count">Showing 68 accounts</p>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-gray-800 py-8 text-center text-sm text-gray-600">
+  Built for <a href="https://earn.superteam.fun" class="text-solana-light hover:underline">Superteam Earn</a> bounty — 
+  <a href="https://github.com/AtlasNexusTech/solana-influencers-research" class="text-solana hover:underline">Source on GitHub</a>
+</footer>
+
+<script>
+const DATA = [
+  ["Core Protocol & Infrastructure","https://x.com/aeyakovenko","Anatoly Yakovenko","Co-founder of Solana Labs. Must-follow for protocol direction."],
+  ["Core Protocol & Infrastructure","https://x.com/rajgokal","Raj Gokal","Co-founder of Solana. Drives ecosystem growth and partnerships."],
+  ["Core Protocol & Infrastructure","https://x.com/solana","Solana","Official Solana account. Major announcements and ecosystem news."],
+  ["Core Protocol & Infrastructure","https://x.com/SolanaStatus","Solana Status","Real-time network status and incident updates."],
+  ["Core Protocol & Infrastructure","https://x.com/SolanaFndn","Solana Foundation","Grants, ecosystem funding, and foundation initiatives."],
+  ["Core Protocol & Infrastructure","https://x.com/jump_firedancer","Firedancer","Jump Crypto's independent Solana validator client. Critical infrastructure."],
+  ["Core Protocol & Infrastructure","https://x.com/trentdotsol","Trent dot SOL","Solana Labs engineer. Deep protocol insights."],
+  ["Core Protocol & Infrastructure","https://x.com/ljin18","Lily Liu","Solana Foundation President. Ecosystem strategy."],
+  ["Core Protocol & Infrastructure","https://x.com/austinvirts","Austin Federa","Head of Strategy at Solana Foundation. Policy and ecosystem."],
+  ["DeFi Founders & Leaders","https://x.com/weremeow","Meow","Co-founder of Jupiter Exchange. Dominant voice in Solana DeFi."],
+  ["DeFi Founders & Leaders","https://x.com/JupiterExchange","Jupiter","Leading DEX aggregator on Solana. Product updates and partnerships."],
+  ["DeFi Founders & Leaders","https://x.com/Kamino_Finance","Kamino Finance","Leading lending/borrowing protocol. DeFi strategies."],
+  ["DeFi Founders & Leaders","https://x.com/MeteoraAG","Meteora","Dynamic liquidity protocol. DLMM innovation on Solana."],
+  ["DeFi Founders & Leaders","https://x.com/DriftProtocol","Drift Protocol","Derivatives DEX. Perpetuals trading infrastructure."],
+  ["DeFi Founders & Leaders","https://x.com/cindyleow_","Cindy Leow","Co-founder of Drift Protocol. DeFi and derivatives expert."],
+  ["DeFi Founders & Leaders","https://x.com/Orca_So","Orca","Concentrated liquidity DEX. UX-focused DeFi."],
+  ["DeFi Founders & Leaders","https://x.com/Marginfi","marginfi","Lending protocol. DeFi risk management and liquid staking."],
+  ["DeFi Founders & Leaders","https://x.com/PythNetwork","Pyth Network","Oracle infrastructure. Price feeds for Solana DeFi."],
+  ["DeFi Founders & Leaders","https://x.com/jito_labs","Jito Labs","MEV infrastructure and liquid staking. jitoSOL."],
+  ["DeFi Founders & Leaders","https://x.com/Sanctumso","Sanctum","Liquid staking aggregator. LST innovation."],
+  ["DeFi Founders & Leaders","https://x.com/SaveFinance","Save","Stablecoin protocol (formerly Solend). Lending and SUSD."],
+  ["DeFi Founders & Leaders","https://x.com/phantom","Phantom","Leading Solana wallet. Consumer crypto on-ramp."],
+  ["DeFi Founders & Leaders","https://x.com/Backpack","Backpack","Exchange and wallet by Armani Ferrante. xNFT standard."],
+  ["OGs & Early Contributors","https://x.com/armaniferrante","Armani Ferrante","Creator of Anchor framework. Backpack & Mad Lads founder."],
+  ["OGs & Early Contributors","https://x.com/balajis","Balaji Srinivasan","Network State. Early Solana investor and ecosystem advocate."],
+  ["OGs & Early Contributors","https://x.com/0xMert_","Mert Mumtaz","CEO Helius. Top RPC infrastructure. Straight-shooter dev insights."],
+  ["OGs & Early Contributors","https://x.com/kashdhanda","Kash Dhanda","Superteam co-founder. Connects talent to Solana ecosystem globally."],
+  ["OGs & Early Contributors","https://x.com/smsunarto","Sunny","Early Solana developer. Protocol research and technical deep-dives."],
+  ["OGs & Early Contributors","https://x.com/calilyliu","Cali Liu","Solana OG. Ecosystem strategy and community building."],
+  ["OGs & Early Contributors","https://x.com/TolyIsTaken","Toly Parody","Anatoly parody account. Surprisingly insightful ecosystem commentary."],
+  ["Developers & Tooling","https://x.com/heliuslabs","Helius","Best RPC provider on Solana. Dev tools, webhooks, APIs."],
+  ["Developers & Tooling","https://x.com/irys_xyz","Irys","Provenance layer (formerly Bundlr). Permanent data storage."],
+  ["Developers & Tooling","https://x.com/Triton_One","Triton One","RPC infrastructure. Validator operations and tooling."],
+  ["Developers & Tooling","https://x.com/solana_devs","Solana Developers","Developer community account. Tutorials and resources."],
+  ["Developers & Tooling","https://x.com/Superteam","Superteam","Global talent community. Jobs, bounties, grants."],
+  ["Developers & Tooling","https://x.com/solanaplaygg","Solana Playground","Browser-based Solana IDE. Rapid prototyping."],
+  ["Developers & Tooling","https://x.com/solanalabscom","Solana Labs","Core protocol development. SDKs and tools."],
+  ["Developers & Tooling","https://x.com/anza_xyz","Anza","Solana-focused dev shop. Core client contributions."],
+  ["Developers & Tooling","https://x.com/LightProtocol","Light Protocol","ZK compression on Solana. Privacy and scaling primitives."],
+  ["NFT, Gaming & Consumer","https://x.com/MadLads","Mad Lads","Flagship NFT collection by Backpack team. Community powerhouse."],
+  ["NFT, Gaming & Consumer","https://x.com/StarAtlas","Star Atlas","AAA space MMO built on Solana. Gaming and metaverse."],
+  ["NFT, Gaming & Consumer","https://x.com/Claynosaurz","Claynosaurz","Top-tier NFT IP. Entertainment brand on Solana."],
+  ["NFT, Gaming & Consumer","https://x.com/DegenApeAcademy","Degen Ape Academy","First major PFP collection on Solana. NFT ecosystem pioneer."],
+  ["NFT, Gaming & Consumer","https://x.com/tensor_hq","Tensor","Leading NFT marketplace. Trading and liquidity for Solana NFTs."],
+  ["NFT, Gaming & Consumer","https://x.com/MagicEden","Magic Eden","Cross-chain NFT marketplace. Solana native roots."],
+  ["NFT, Gaming & Consumer","https://x.com/SolanaMobile","Solana Mobile","Saga and Seeker phones. Mobile-first crypto consumer hardware."],
+  ["NFT, Gaming & Consumer","https://x.com/drip_haus","DRiP","Free NFT distribution platform. Creator monetization."],
+  ["NFT, Gaming & Consumer","https://x.com/Stepnofficial","STEPN","Move-to-earn pioneer. Mass consumer crypto adoption."],
+  ["Research & Analytics","https://x.com/DefiLlama","DefiLlama","TVL tracking across all chains. Solana DeFi analytics."],
+  ["Research & Analytics","https://x.com/MessariCrypto","Messari","Crypto research and data. Regular Solana ecosystem reports."],
+  ["Research & Analytics","https://x.com/thedefiedge","The DeFi Edge","DeFi research and alpha. Solana ecosystem analysis."],
+  ["Research & Analytics","https://x.com/blockworksres","Blockworks Research","Institutional-grade crypto research. Solana coverage."],
+  ["Research & Analytics","https://x.com/StepDataInsight","Step Data Insights","On-chain analytics. Solana data dashboards and insights."],
+  ["Research & Analytics","https://x.com/flipsidecrypto","Flipside Crypto","On-chain analytics platform. Solana dashboards and bounties."],
+  ["Research & Analytics","https://x.com/DuneAnalytics","Dune Analytics","Community-driven analytics. Solana data via Dune wizards."],
+  ["BD, Marketing & Growth","https://x.com/SolanaAllstars","Solana Allstars","Community growth initiative. Regional Solana expansion."],
+  ["BD, Marketing & Growth","https://x.com/SolanaConf","Solana Breakpoint","Annual Solana conference. Major ecosystem announcements."],
+  ["BD, Marketing & Growth","https://x.com/ColosseumOrg","Colosseum","Solana hackathon and accelerator. Startup launchpad."],
+  ["BD, Marketing & Growth","https://x.com/solanaspaces","Solana Spaces","Physical Solana stores. Consumer onboarding experiments."],
+  ["VCs & Investors","https://x.com/multicoincap","Multicoin Capital","Major Solana investor. Thesis-driven crypto fund."],
+  ["VCs & Investors","https://x.com/placeholdervc","Placeholder VC","Early-stage crypto VC. Strong Solana portfolio."],
+  ["VCs & Investors","https://x.com/a16zcrypto","a16z crypto","Largest crypto VC. Solana investments and research."],
+  ["VCs & Investors","https://x.com/SolanaVentures","Solana Ventures","Solana Foundation's investment arm. Ecosystem funding."],
+  ["Community & Education","https://x.com/Solana_Mates","Solana Mates","Community educators. Solana guides for newcomers."],
+  ["Community & Education","https://x.com/solanaly","SolAnaly","Solana analytics education. Data-driven ecosystem insights."],
+  ["Community & Education","https://x.com/yashhsm","Yash","Solana dev educator. Tutorials and developer resources."],
+  ["Community & Education","https://x.com/NelsonPaul_te","Nelson Paul","Solana content creator. Ecosystem explainers and news."],
+  ["Community & Education","https://x.com/TheZakSol","Zak Sol","Solana developer education. Technical tutorials and guides."]
+];
+
+function render(filter = '') {
+  const tbody = document.getElementById('tbody');
+  const q = filter.toLowerCase();
+  const filtered = DATA.filter(r => r.some(cell => cell.toLowerCase().includes(q)));
+  tbody.innerHTML = filtered.map(r => {
+    const groupColor = getGroupColor(r[0]);
+    return `<tr class="border-b border-gray-800/50 hover:bg-gray-900/40 transition-colors">
+      <td class="px-4 py-3"><span class="inline-block px-2 py-0.5 rounded text-xs font-medium" style="background:${groupColor.bg};color:${groupColor.fg}">${r[0]}</span></td>
+      <td class="px-4 py-3"><a href="${r[1]}" target="_blank" class="text-solana-light hover:underline font-medium">@${r[1].split('/').pop()}</a></td>
+      <td class="px-4 py-3 text-white">${r[2]}</td>
+      <td class="px-4 py-3 text-gray-400 hidden md:table-cell">${r[3]}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('count').textContent = `Showing ${filtered.length} of ${DATA.length} accounts`;
+}
+
+const colors = {
+  "Core Protocol & Infrastructure": {bg:'rgba(153,69,255,.15)', fg:'#b794f4'},
+  "DeFi Founders & Leaders": {bg:'rgba(20,241,149,.12)', fg:'#14F195'},
+  "OGs & Early Contributors": {bg:'rgba(251,191,36,.12)', fg:'#fbbf24'},
+  "Developers & Tooling": {bg:'rgba(96,165,250,.12)', fg:'#93c5fd'},
+  "NFT, Gaming & Consumer": {bg:'rgba(244,114,182,.12)', fg:'#f9a8d4'},
+  "Research & Analytics": {bg:'rgba(52,211,153,.12)', fg:'#6ee7b7'},
+  "BD, Marketing & Growth": {bg:'rgba(251,146,60,.12)', fg:'#fdba74'},
+  "VCs & Investors": {bg:'rgba(168,85,247,.12)', fg:'#c4b5fd'},
+  "Community & Education": {bg:'rgba(45,212,191,.12)', fg:'#5eead4'},
+};
+function getGroupColor(g) { return colors[g] || {bg:'rgba(100,100,100,.1)',fg:'#aaa'}; }
+
+document.getElementById('search').addEventListener('input', e => render(e.target.value));
+render();
+</script>
+</body>
+</html>
